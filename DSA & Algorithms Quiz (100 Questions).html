@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DSA & Algorithms Quiz – 100 Questions</title>
+<meta name="claude:search" content="Interactive multiple-choice quiz of 100 questions on data structures and algorithms, split into ten sections. Click an option to instantly see the correct answer and a short explanation. Tracks score per section.">
+<style>
+:root{--bg:#fafaf7;--fg:#1f1f1c;--card:#fff;--bd:#d9d8d0;--ok:#1b7a3d;--okb:#e3f4e8;--no:#b3261e;--nob:#fbe7e5;--ac:#3b5bdb;--mut:#6b6b64;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17181a;--fg:#ecebe6;--card:#222427;--bd:#3a3d41;--ok:#6fd08c;--okb:#173323;--no:#ff8a80;--nob:#3a1b19;--ac:#8fa8ff;--mut:#a0a09a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17181a;--fg:#ecebe6;--card:#222427;--bd:#3a3d41;--ok:#6fd08c;--okb:#173323;--no:#ff8a80;--nob:#3a1b19;--ac:#8fa8ff;--mut:#a0a09a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.3rem;margin:.2em 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 0}
+.tabs button{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:20px;padding:6px 12px;cursor:pointer}
+.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.sec{color:var(--mut);margin:4px 0 12px}
+.q{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:14px}
+.q p{margin:0 0 10px;font-weight:600;white-space:pre-wrap}
+.o{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border:1px solid var(--bd);border-radius:8px;background:transparent;color:var(--fg);font:inherit;cursor:pointer}
+.o:hover:not(:disabled){border-color:var(--ac)}
+.o:disabled{cursor:default;opacity:1}
+.o.c{background:var(--okb);border-color:var(--ok)}
+.o.w{background:var(--nob);border-color:var(--no)}
+.ex{margin-top:10px;padding:10px;border-radius:8px;background:var(--bg);border-left:4px solid var(--ok)}
+.ex.bad{border-left-color:var(--no)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:6px 0;display:flex;justify-content:space-between;align-items:center;z-index:5}
+.bar button{border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:8px;padding:4px 10px;cursor:pointer}
+</style></head><body><main>
+<h1>DSA & Algorithms Quiz</h1>
+<div class="bar"><span id="score"></span><button id="reset">Reset</button></div>
+<div class="tabs" id="tabs"></div>
+<div class="sec" id="sec"></div>
+<div id="qs"></div>
+</main>
+<script>
+const S=["A: Arrays, Stacks, Queues, Linked Lists","B: Trees, AVL, B-Tree, Hashing","C: Sorting & Searching","D: Asymptotic Analysis","E: Algorithm Design Techniques","F: Lower Bounds","G: Graph Algorithms","H: P, NP, NP-Complete","I: Number Theory & FFT","J: String Matching"];
+const D=`Time complexity of accessing an element at a given index in an array?|O(n)|O(log n)|O(1)|O(n²)|C|Address = base + i×size: one calculation, regardless of n.
+Array starts at address 2000, 4 bytes per element. Address of A[8] (zero-based)?|2020|2032|2036|2040|B|2000 + 8×4 = 2032.
+A matrix is sparse when:|All elements are zero|Most elements are zero|All elements are non-zero|All diagonal elements are zero|B|Sparse means the majority of entries are zero.
+Most suitable structure for evaluating postfix expressions?|Queue|Stack|Tree|Graph|B|Push operands; on an operator pop two, compute, push result.
+Which principle does a stack follow?|FIFO|LIFO|FCFS|Priority-based|B|Last In, First Out.
+Push(10), Push(20), Push(30), Pop(), Push(40), Pop(). Top element now?|10|20|30|40|B|Pops remove 30 then 40; stack is 10,20 with 20 on top.
+Structure commonly used in Breadth-First Search?|Stack|Queue|Heap|Binary Search Tree|B|BFS explores level by level, which needs FIFO order.
+Which structure allows insertion and deletion at both ends?|Simple Queue|Circular Queue|Deque|Stack|C|Deque = double-ended queue.
+Major advantage of a linked list over an array?|Constant-time random access|Dynamic memory allocation|Always requires less memory|Elements stored contiguously|B|It grows/shrinks at runtime. Arrays win on random access; lists use extra pointer memory.
+In a singly linked list, the last node contains:|NULL in its data field|NULL in its next pointer|Pointer to the first node|Pointer to the previous node|B|A NULL next pointer marks the end of the list.
+Max nodes in a binary tree of height h (in edges)?|2^h|2^(h+1) − 1|2^(h+1)|h²|B|Sum 2^0+…+2^h = 2^(h+1) − 1.
+Max nodes at level 4 (root at level 0)?|4|8|16|32|C|Level k holds at most 2^k nodes: 2^4 = 16.
+Which BST traversal gives ascending order?|Preorder|Postorder|Inorder|Level order|C|Inorder visits Left, Root, Right, which sorts a BST.
+Balance factor of an AVL node?|Height(left) + Height(right)|Height(left) − Height(right)|Number of children − 1|Nodes in left subtree|B|BF = hL − hR, must be −1, 0 or +1.
+Rotation to fix an LL imbalance in AVL?|Left rotation|Right rotation|Left-Right rotation|Right-Left rotation|B|Left-heavy on the left child needs a single right rotation.
+Worst-case search in an unbalanced BST with n nodes?|O(1)|O(log n)|O(n)|O(n log n)|C|Sorted insertions make the tree a chain of height n.
+Which statement about B+ Trees is correct?|Records only in internal nodes|All records/pointers stored at leaf level|Always unbalanced|Cannot support range queries|B|Leaves hold the data and are linked, so range queries are efficient. The tree stays balanced.
+In a threaded binary tree, NULL pointers are replaced by:|Random pointers|Parent pointers only|Predecessor or successor links|Array indexes|C|Threads point to inorder predecessor/successor, enabling traversal without a stack.
+Collision technique storing multiple keys at one index using linked lists?|Linear Probing|Quadratic Probing|Separate Chaining|Double Hashing|C|Each slot holds a chain (list) of colliding keys.
+Hash table: 100 slots, 60 elements. Load factor?|0.4|0.5|0.6|1.6|C|α = n/m = 60/100 = 0.6.
+Which sort has O(n log n) worst-case time?|Bubble Sort|Selection Sort|Heap Sort|Insertion Sort|C|Heap Sort is always O(n log n). The others are O(n²) worst case.
+Which sort is stable in its standard implementation?|Heap Sort|Merge Sort|Selection Sort|Quick Sort|B|Merge keeps equal elements in original order. The others typically do not.
+Worst-case time complexity of Quick Sort?|O(n)|O(log n)|O(n log n)|O(n²)|D|Bad pivots (e.g. already sorted input) give unbalanced partitions.
+Which sort uses divide and conquer?|Bubble Sort|Merge Sort|Selection Sort|Counting Sort|B|Merge Sort splits, sorts halves recursively, then merges.
+Binary Search requires:|An unsorted array|A sorted array|A linked list only|A stack|B|It discards half the range using order information.
+Approx. comparisons for Binary Search on 1024 sorted elements (worst case)?|10|32|512|1024|A|log₂(1024) = 10.
+Sort generally preferred for nearly sorted small datasets?|Insertion Sort|Heap Sort|Merge Sort|Radix Sort|A|Insertion Sort approaches O(n) on nearly sorted input and has low overhead.
+Which sort is NOT comparison-based?|Quick Sort|Merge Sort|Heap Sort|Counting Sort|D|Counting Sort uses key values as indices instead of comparing.
+Average time complexity of Bubble Sort?|O(n)|O(n log n)|O(n²)|O(2^n)|C|Nested passes over the array give about n²/2 comparisons.
+Which algorithm uses a binary heap as its primary structure?|Heap Sort|Merge Sort|Bubble Sort|Insertion Sort|A|It builds a max-heap, then repeatedly extracts the max.
+Which notation represents a tight bound?|Big-O|Big-Omega|Big-Theta|Little-o|C|Θ bounds above and below.
+Asymptotic complexity of f(n) = 5n³ + 3n² + 7n + 10?|O(n)|O(n²)|O(n³)|O(n⁴)|C|The highest-order term dominates; constants are dropped.
+Which complexity grows fastest?|O(n)|O(n log n)|O(n²)|O(2^n)|D|Exponential growth outpaces any polynomial.
+Time complexity of two nested loops, each running n times?|O(n)|O(2n)|O(n²)|O(log n)|C|n × n = n² iterations.
+Complexity of: for(int i=1; i<n; i*=2) printf("%d",i);|O(n)|O(n²)|O(log n)|O(1)|C|i doubles (1,2,4,8…), so about log₂n iterations.
+Which notation is an asymptotic lower bound?|O|Ω|Θ|o|B|Ω (Big-Omega) gives a lower bound.
+Space complexity of an iterative algorithm using a fixed number of extra variables?|O(n)|O(n²)|O(1)|O(log n)|C|Fixed extra memory is constant space.
+Complexity of T(n) = T(n/2) + 1?|O(n)|O(log n)|O(n log n)|O(n²)|B|Depth is log₂n with constant work per level.
+Which method expands a recurrence into a tree of recursive calls?|Substitution Method|Recursion Tree Method|Greedy Method|Backtracking|B|The recursion tree sums the cost level by level.
+Solution of T(n) = 2T(n/2) + n?|O(n)|O(n²)|O(n log n)|O(log n)|C|Master Theorem: a=2, b=2, n^(log₂2)=n = f(n), so Θ(n log n).
+Technique that divides a problem into smaller independent subproblems?|Greedy|Divide and Conquer|Backtracking|Branch and Bound|B|That is the definition of divide and conquer.
+Classic Dynamic Programming example?|Binary Search|Merge Sort|Matrix Chain Multiplication|Linear Search|C|It has overlapping subproblems and optimal substructure.
+Technique that stores computed results to avoid repeated work?|Backtracking|Memoization|Branching|Sorting|B|Memoization caches subproblem results.
+Algorithm that optimally solves Fractional Knapsack?|Greedy Algorithm|Backtracking|DFS|Divide and Conquer|A|Take items by highest value/weight ratio.
+Classic application of backtracking?|Binary Search|N-Queens|Merge Sort|Heap Sort|B|Place queens one by one and undo on conflict.
+Technique using bounds to prune unpromising branches?|Dynamic Programming|Branch and Bound|Divide and Conquer|Linear Search|B|Branches whose bound cannot beat the best solution are discarded.
+Time complexity of naive recursive Fibonacci?|O(1)|O(n)|O(n log n)|O(2^n)|D|T(n)=T(n−1)+T(n−2) branches exponentially.
+Problem commonly solved using Dynamic Programming?|0/1 Knapsack|Linear Search|Selection Sort|Stack Push|A|0/1 Knapsack is a standard DP problem (greedy fails here).
+Property essential for greedy optimality?|Randomness|Greedy-choice property and optimal substructure|Recursion only|Backtracking|B|Both are needed so local choices lead to a global optimum.
+Which algorithm follows Divide and Conquer?|Prim's|Kruskal's|Merge Sort|Dijkstra's|C|Prim, Kruskal and Dijkstra are greedy.
+Comparison sort must distinguish how many arrangements of n distinct elements?|n|2^n|n!|n²|C|There are n! permutations.
+Lower bound for comparison-based sorting (worst case)?|Ω(n)|Ω(log n)|Ω(n log n)|Ω(n²)|C|From log₂(n!) = Θ(n log n).
+A sorting comparison decision tree must have at least:|n leaves|n² leaves|2^n leaves|n! leaves|D|Each permutation needs its own leaf.
+Approximation used to establish the sorting lower bound?|Newton's formula|Stirling's approximation|Taylor series|Euler's formula|B|Stirling gives log₂(n!) ≈ n log n.
+Height lower bound of a binary decision tree with n! leaves?|log₂ n|log₂(n!)|n!|n²|B|2^h ≥ n! ⇒ h ≥ log₂(n!).
+Which algorithm can reach linear time because it's not comparison-based?|Merge Sort|Heap Sort|Counting Sort|Quick Sort|C|Counting Sort runs in O(n+k) under key-range assumptions.
+Lower bound theory is primarily concerned with:|Max memory only|Minimum computational resources required|Language selection|Hardware architecture|B|It asks how little work any algorithm needs for a problem.
+If A is reducible to B, solving B efficiently helps solve:|Only B|A|Neither|Only NP-hard problems|B|A reduces to B, so a fast solver for B yields one for A.
+Correct statement about comparison-based sorting?|Can always sort in O(n) worst case|Worst-case lower bound is Ω(n log n)|Always needs O(n²)|Cannot use recursion|B|The decision tree argument proves Ω(n log n).
+Example of non-comparison sorting?|Quick Sort|Merge Sort|Heap Sort|Radix Sort|D|Radix Sort processes digits, not pairwise comparisons.
+Which data structure does BFS use?|Stack|Queue|Heap|Linked List only|B|A queue gives level-order exploration.
+Which structure does iterative DFS generally use?|Queue|Stack|Priority Queue|Hash Table|B|A stack mimics recursion.
+Time complexity of BFS with adjacency list?|O(V)|O(E)|O(V+E)|O(V²E)|C|Each vertex and edge is processed once.
+Algorithm for shortest paths with non-negative weights?|Prim's|Dijkstra's|Kruskal's|DFS|B|Dijkstra requires non-negative edge weights.
+Shortest-path algorithm handling negative weights and detecting negative cycles?|Dijkstra|BFS|Bellman-Ford|Prim|C|Bellman-Ford relaxes all edges V−1 times, then checks for further improvement.
+Time complexity of Floyd-Warshall?|O(V)|O(V²)|O(V³)|O(E log V)|C|Three nested loops over vertices.
+Algorithms for a Minimum Spanning Tree?|BFS and DFS|Prim and Kruskal|Dijkstra and Bellman-Ford|Floyd-Warshall and BFS|B|Both are greedy MST algorithms.
+Connected undirected graph with 10 vertices: edges in its MST?|8|9|10|45|B|A tree has V−1 = 9 edges.
+Algorithm picking the minimum-weight edge that doesn't create a cycle?|Prim|Kruskal|Dijkstra|Bellman-Ford|B|Kruskal sorts edges and uses Disjoint Set Union to avoid cycles.
+Max-Flow Min-Cut Theorem states:|Max flow is always zero|Max flow equals minimum cut capacity|Max flow equals number of vertices|Min cut equals number of edges|B|Max source-to-sink flow = capacity of the minimum cut.
+Class P contains decision problems solvable in:|Exponential time only|Polynomial time by a deterministic algorithm|Constant time only|Non-computable time|B|That is the definition of P.
+NP stands for:|Non-Polynomial|Non-Programmable|Nondeterministic Polynomial Time|Numerical Processing|C|NP is not "non-polynomial".
+A problem is in NP if a proposed solution can be:|Generated only in constant time|Verified in polynomial time|Solved only by brute force|Verified only in exponential time|B|NP = efficiently verifiable certificates.
+Which is NP-Complete?|Binary Search|Merge Sort|3-SAT|Minimum Element Search|C|3-SAT is a classic NP-Complete problem. The others are in P.
+Condition for a problem to be NP-Complete?|Belong to P only|Belong to NP and be NP-Hard|Be unsolvable|Have exponential input size|B|NP-Complete = NP ∩ NP-Hard.
+Correct statement about NP-Hard problems?|Every NP-Hard problem is in NP|Every NP-Hard problem is in P|An NP-Hard problem need not belong to NP|Every NP-Hard problem is undecidable|C|NP-Hard means at least as hard as NP problems. The Halting Problem is NP-Hard but not in NP.
+Which relationship is currently known to hold?|NP ⊆ P|P ⊆ NP|P = NP|P ∩ NP = ∅|B|Anything solvable in polynomial time is also verifiable in polynomial time. P vs NP equality is open.
+If any NP-Complete problem is solved in polynomial time:|P = NP|P ≠ NP|NP becomes empty|All problems undecidable|A|Every NP problem reduces to it, so all of NP would be in P.
+Commonly classified as NP-Complete (decision version)?|Minimum Spanning Tree|Hamiltonian Cycle|Binary Search|Shortest Path (non-negative)|B|The others are polynomial-time solvable.
+Polynomial-time reducibility is mainly used to:|Increase memory usage|Establish relative computational difficulty|Sort elements|Construct binary trees|B|It shows one problem is no harder than another.
+Algorithm commonly used to compute GCD efficiently?|Dijkstra's|Euclidean Algorithm|Kruskal's|Prim's|B|gcd(a,b) = gcd(b, a mod b).
+GCD of 48 and 18?|2|3|6|9|C|48=2×18+12; 18=1×12+6; 12=2×6+0, so GCD = 6.
+17 mod 5 = ?|1|2|3|4|B|17 = 3×5 + 2.
+Multiplicative inverse of 3 modulo 7? (Original option D "4" was wrong; corrected to 5)|1|2|3|5|D|3×5 = 15 ≡ 1 (mod 7). (3×4 = 12 ≡ 5, so 4 is not the inverse.)
+Degree of P(x) = 5x⁴ + 3x² + 7?|2|3|4|7|C|Highest exponent is 4.
+Naive multiplication of two polynomials with n coefficients each?|O(1)|O(n)|O(n log n)|O(n²)|D|Every coefficient pair is multiplied: n × n.
+FFT efficiently computes which transformation?|Discrete Fourier Transform|Binary Search|Matrix Inversion|Euclidean Distance|A|FFT is a fast algorithm for the DFT.
+Time complexity of standard FFT?|O(n)|O(n log n)|O(n²)|O(2^n)|B|Divide and conquer gives T(n)=2T(n/2)+O(n).
+Theorem solving simultaneous congruences with pairwise coprime moduli?|Pythagorean Theorem|Chinese Remainder Theorem|Bayes' Theorem|Master Theorem|B|CRT gives a unique solution modulo the product of the moduli.
+Efficient algorithm for large powers modulo an integer?|Repeated Linear Search|Modular Exponentiation by Squaring|Bubble Sort|DFS|B|Square-and-multiply needs O(log exponent) multiplications.
+Which algorithm uses the LPS array?|Rabin-Karp|KMP|Boyer-Moore|Naive String Matching|B|KMP's LPS array avoids re-comparing matched characters.
+Which algorithm uses hashing for pattern matching?|KMP|Rabin-Karp|Merge Sort|DFS|B|It compares hash values of pattern and text windows.
+Worst-case time complexity of KMP (text n, pattern m)?|O(nm)|O(n+m)|O(n²)|O(m²)|B|O(m) preprocessing + O(n) matching.
+Which algorithm compares characters right to left within the pattern?|KMP|Naive Algorithm|Boyer-Moore|Rabin-Karp|C|Boyer-Moore scans the pattern from its end.
+Worst-case complexity of Naive String Matching?|O(n+m)|O(n log n)|O(nm)|O(log n)|C|Up to m comparisons at each of ~n positions.
+In KMP, the LPS value at a position represents:|Longest substring in the whole text|Longest proper prefix that is also a suffix|Length of the complete pattern|Number of mismatches|B|It tells how far the pattern can shift after a mismatch.
+Which algorithm uses a rolling hash?|Rabin-Karp|KMP|Boyer-Moore|DFS|A|The next window's hash is computed in O(1) from the previous.
+A spurious hit in string matching is:|A genuine match|A hash collision producing a false candidate match|A missing character|An empty pattern|B|Equal hashes but different strings; verify by direct comparison.
+Primary purpose of Boyer-Moore's bad-character heuristic?|Increase comparisons|Shift the pattern intelligently after a mismatch|Sort the pattern|Generate a hash table|B|It aligns the mismatched text character with its last occurrence in the pattern.
+Which string matching algorithm needs no pattern preprocessing?|KMP|Boyer-Moore|Naive String Matching|All require LPS preprocessing|C|Naive just slides the pattern one position at a time.`.split("\n").map(l=>{const p=l.split("|");return{q:p[0],o:p.slice(1,5),a:"ABCD".indexOf(p[5]),w:p[6]}});
+let sec=0,done={};const $=id=>document.getElementById(id);
+function score(){let c=0,t=0;for(const k in done){t++;if(done[k].ok)c++}$("score").textContent=`Score: ${c} / ${t} answered (of 100)`}
+function tabs(){const t=$("tabs");t.textContent="";S.forEach((s,i)=>{const b=document.createElement("button");b.textContent=s.slice(0,1);b.title=s;b.className=i==sec?"on":"";b.onclick=()=>{sec=i;render()};t.appendChild(b)})}
+function show(box,i,pick){const d=D[i],os=box.querySelectorAll(".o");os.forEach((b,j)=>{b.disabled=true;if(j==d.a)b.classList.add("c");else if(j==pick)b.classList.add("w")});const e=document.createElement("div");const ok=pick==d.a;e.className="ex"+(ok?"":" bad");e.textContent=(ok?"✓ Correct. ":"✗ Incorrect. ")+"Answer: "+"ABCD"[d.a]+". "+d.w;box.appendChild(e)}
+function render(){tabs();$("sec").textContent="Section "+S[sec];const c=$("qs");c.textContent="";for(let n=0;n<10;n++){const i=sec*10+n,d=D[i],box=document.createElement("div");box.className="q";const p=document.createElement("p");p.textContent=`Q${i+1}. ${d.q}`;box.appendChild(p);d.o.forEach((t,j)=>{const b=document.createElement("button");b.className="o";b.textContent="ABCD"[j]+". "+t;b.onclick=()=>{done[i]={pick:j,ok:j==d.a};show(box,i,j);score()};box.appendChild(b)});c.appendChild(box);if(done[i])show(box,i,done[i].pick)}score();window.scrollTo(0,0)}
+$("reset").onclick=()=>{done={};render()};
+render();
+</script></body></html>
